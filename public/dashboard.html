@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - TaskFlow</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- ========== Navbar ========== -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">✅</span>
+      <span class="brand-text">TaskFlow</span>
+    </div>
+    <div class="nav-user">
+      <span class="nav-username" id="nav-username">User</span>
+      <button class="btn btn-sm btn-danger" id="logout-btn">Logout</button>
+    </div>
+  </nav>
+
+  <!-- ========== Dashboard Main Content ========== -->
+  <main class="dashboard">
+    <div class="container">
+
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-number" id="stat-total">0</span>
+          <span class="stat-label">Total Tasks</span>
+        </div>
+        <div class="stat-card stat-pending">
+          <span class="stat-number" id="stat-pending">0</span>
+          <span class="stat-label">Pending</span>
+        </div>
+        <div class="stat-card stat-completed">
+          <span class="stat-number" id="stat-completed">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+      </div>
+
+      <!-- Add Task Form -->
+      <div class="card add-task-card">
+        <h2>Add New Task</h2>
+        <form id="add-task-form">
+          <div class="form-row">
+            <div class="form-group flex-grow">
+              <input
+                type="text"
+                id="task-title"
+                placeholder="What needs to be done?"
+                required
+              >
+            </div>
+            <div class="form-group">
+              <select id="task-priority">
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" id="add-task-btn">
+              <span class="btn-text">Add Task</span>
+            </button>
+          </div>
+          <div class="form-group">
+            <textarea
+              id="task-description"
+              placeholder="Add a description (optional)"
+              rows="2"
+            ></textarea>
+          </div>
+          <div id="task-error" class="form-error"></div>
+        </form>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-bar">
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-status="all">All</button>
+          <button class="filter-btn" data-status="pending">Pending</button>
+          <button class="filter-btn" data-status="completed">Completed</button>
+        </div>
+        <div class="filter-priority">
+          <select id="filter-priority">
+            <option value="">All Priorities</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tasks List -->
+      <div id="tasks-container">
+        <div class="tasks-list" id="tasks-list">
+          <!-- Tasks will be rendered here by JavaScript -->
+        </div>
+        <div class="empty-state" id="empty-state" style="display:none;">
+          <div class="empty-icon">📋</div>
+          <h3>No tasks yet</h3>
+          <p>Add your first task using the form above!</p>
+        </div>
+        <div class="loading-state" id="loading-state">
+          <div class="spinner"></div>
+          <p>Loading tasks...</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========== Edit Task Modal ========== -->
+  <div class="modal-overlay" id="edit-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Edit Task</h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <form id="edit-task-form">
+        <input type="hidden" id="edit-task-id">
+        <div class="form-group">
+          <label for="edit-task-title">Title</label>
+          <input type="text" id="edit-task-title" required>
+        </div>
+        <div class="form-group">
+          <label for="edit-task-description">Description</label>
+          <textarea id="edit-task-description" rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-task-status">Status</label>
+            <select id="edit-task-status">
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-task-priority">Priority</label>
+            <select id="edit-task-priority">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+        </div>
+        <div id="edit-error" class="form-error"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
